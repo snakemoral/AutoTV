@@ -262,8 +262,10 @@ class HubScreen(ctx: CarContext) : Screen(ctx) {
             .setIcon(CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_search)).setTint(CarColor.DEFAULT).build())
             .setOnClickListener { screenManager.push(YouTubeSearchScreen(carContext)) }
             .build()
+        // Microfone: busca por voz (com o carro andando o teclado fica travado).
+        val voice = VoiceSearchScreen.action(carContext) { screenManager.push(VoiceSearchScreen(carContext)) }
         return NavigationTemplate.Builder()
-            .setActionStrip(ActionStrip.Builder().addAction(search).build())
+            .setActionStrip(ActionStrip.Builder().addAction(voice).addAction(search).build())
             .setBackgroundColor(CarColor.createCustom(Color.BLACK, Color.BLACK))
             .build()
     }
