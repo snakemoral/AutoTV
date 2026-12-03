@@ -1,5 +1,5 @@
 # Estado do projeto (para retomar após limite de uso)
-Última atualização: 2026-11-24 (v1.0.3).
+Última atualização: 2026-12-03 (v1.1.0).
 
 - Repositório: github.com/snakemoral/AutoTV, branch main. Cada push compila sozinho (GitHub Actions) e
   publica o APK numa Release por versão (AutoTV-X.Y.Z.apk), marcada como a mais recente. Trabalhar no clone em /home/claude/autotv-repo.
@@ -136,6 +136,11 @@
   CarBrowse.setInsets chamava rebuild(), que refazia a grade e rolava para restoreScroll (0); a multimídia
   repete onStableAreaChanged durante o toque. Agora CarSurface ignora área repetida, setInsets só refaz as
   abas e mantém a posição, e showItems ignora a mesma lista de novo.
+- v1.1.0: busca por voz no carro (car/VoiceSearchScreen.kt): botão de microfone na barra do HubScreen e na
+  tela de busca. Usa SpeechRecognizer (pt-BR); áudio do microfone do carro por CarAudioRecord + EXTRA_AUDIO_SOURCE
+  quando carAppApiLevel >= 5 e Android 13+, com recuo para o microfone do celular se der erro. Pede foco de áudio
+  passageiro (o vídeo pausa e volta). Permissão RECORD_AUDIO pedida por carContext.requestPermissions.
+  Não testado no carro.
 - Publicação (pedido do usuário em 2026-11-13, vale sempre): toda versão nova deve ser publicada no main
   sem perguntar, e as antigas continuam disponíveis. O workflow cria uma Release numerada por versão
   (tag vX.Y.Z, arquivo AutoTV-X.Y.Z.apk, nunca apagada) e a marca como a mais recente do GitHub. Por isso, subir o

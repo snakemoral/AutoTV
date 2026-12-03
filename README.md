@@ -1,4 +1,4 @@
-# AutoTV (v1.0.3)
+# AutoTV (v1.1.0)
 
 Player de YouTube, TV por lista (IPTV/M3U), vídeos do celular e navegador de internet para Android,
 com tela própria no Android Auto.
@@ -42,6 +42,11 @@ Em Seguindo > "Entrar com Google" o app mostra um código para digitar em google
 método das TVs). A senha e a verificação em duas etapas ficam no navegador; o app guarda só uma chave do
 YouTube, cifrada, que pode ser revogada em myaccount.google.com/permissions. Sem login, dá para importar
 o `subscriptions.csv` (ou o .zip) do Google Takeout.
+
+**Busca por voz no carro**
+Com o carro andando o Android Auto trava o teclado. Toque no microfone (ao lado da lupa, no alto da tela
+inicial do carro, ou na tela de busca) e fale o que quer buscar. Na primeira vez o celular pede a permissão
+do microfone: faça isso com o carro parado.
 
 **Chat ao vivo**
 Em transmissões ao vivo do YouTube aparece o botão 💬, no celular (ao lado do título) e no carro (ao lado
