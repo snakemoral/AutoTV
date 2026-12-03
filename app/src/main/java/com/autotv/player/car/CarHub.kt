@@ -47,6 +47,30 @@ class HubScreen(ctx: CarContext) : Screen(ctx) {
     /** Aba TV: lista de canais escolhida e grupo aberto (null = mostrando os grupos). */
     private var tvList = 0
     private var tvGroup: String? = null
+    /** A permissão de localização só é pedida uma vez por conexão. */
+    private var askedLocation = false
+
+    init {
+        // GPS do celular ligado só enquanto a tela inicial do carro está aberta (para a lupa saber se o carro anda).
+        lifecycle.addObserver(object : androidx.lifecycle.DefaultLifecycleObserver {
+            override fun onStart(owner: androidx.lifecycle.LifecycleOwner) = Motion.start(carContext)
+            override fun onStop(owner: androidx.lifecycle.LifecycleOwner) = Motion.stop()
+        })
+    }
+
+    /** Lupa: com o carro andando abre a busca por voz do app; parado, a busca com teclado. */
+    private fun openSearch() {
+        if (Motion.moving) { screenManager.push(VoiceSearchScreen(carContext)); return }
+        screenManager.push(YouTubeSearchScreen(carContext))
+        if (!Motion.hasPermission(carContext) && !askedLocation) {
+            askedLocation = true
+            carContext.requestPermissions(listOf(android.Manifest.permission.ACCESS_FINE_LOCATION)) { granted, _ ->
+                if (android.Manifest.permission.ACCESS_FINE_LOCATION in granted) {
+                    Motion.stop(); Motion.start(carContext)
+                }
+            }
+        }
+    }
 
     private val client = PresentationClient(carContext) { c, display ->
         CarBrowsePresentation(
@@ -260,7 +284,7 @@ class HubScreen(ctx: CarContext) : Screen(ctx) {
     override fun onGetTemplate(): Template {
         val search = Action.Builder()
             .setIcon(CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_search)).setTint(CarColor.DEFAULT).build())
-            .setOnClickListener { screenManager.push(YouTubeSearchScreen(carContext)) }
+            .setOnClickListener { openSearch() }
             .build()
         // Microfone: busca por voz (com o carro andando o teclado fica travado).
         val voice = VoiceSearchScreen.action(carContext) { screenManager.push(VoiceSearchScreen(carContext)) }

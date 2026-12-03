@@ -1,5 +1,5 @@
 # Estado do projeto (para retomar após limite de uso)
-Última atualização: 2026-12-03 (v1.1.0).
+Última atualização: 2026-12-03 (v1.1.1).
 
 - Repositório: github.com/snakemoral/AutoTV, branch main. Cada push compila sozinho (GitHub Actions) e
   publica o APK numa Release por versão (AutoTV-X.Y.Z.apk), marcada como a mais recente. Trabalhar no clone em /home/claude/autotv-repo.
@@ -141,6 +141,10 @@
   quando carAppApiLevel >= 5 e Android 13+, com recuo para o microfone do celular se der erro. Pede foco de áudio
   passageiro (o vídeo pausa e volta). Permissão RECORD_AUDIO pedida por carContext.requestPermissions.
   Não testado no carro.
+- v1.1.1: no Dolphin Mini a lupa abria o teclado mesmo andando (no Tiggo o Android Auto trocava para voz).
+  car/Motion.kt lê a velocidade pelo GPS do celular enquanto o HubScreen está aberto; HubScreen.openSearch abre
+  VoiceSearchScreen se Motion.moving (>= 2,5 m/s nos últimos 15 s). Permissão de localização pedida uma vez
+  por conexão, no primeiro toque na lupa.
 - Publicação (pedido do usuário em 2026-11-13, vale sempre): toda versão nova deve ser publicada no main
   sem perguntar, e as antigas continuam disponíveis. O workflow cria uma Release numerada por versão
   (tag vX.Y.Z, arquivo AutoTV-X.Y.Z.apk, nunca apagada) e a marca como a mais recente do GitHub. Por isso, subir o

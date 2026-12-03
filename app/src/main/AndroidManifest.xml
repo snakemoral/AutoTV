@@ -11,6 +11,9 @@
     <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
     <!-- Busca por voz no carro (microfone do carro ou do celular) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Saber pelo GPS se o carro está andando (a lupa abre a busca por voz em movimento) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <!-- Android 11+: para encontrar o serviço de reconhecimento de voz do aparelho -->
     <queries>
