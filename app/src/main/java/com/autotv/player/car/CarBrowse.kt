@@ -284,7 +284,8 @@ class CarBrowsePresentation(
         lastInsets = now
         // O Android Auto reserva a faixa de cima inteira por causa do botão dele (a lupa), que fica só no
         // canto direito. As abas sobem para essa faixa e só deixam livre o espaço do botão.
-        stripReserve = if (top > 0) top + dp(4) else 0
+        // Na tela inicial são dois botões do Android Auto (microfone e lupa); nas outras listas, um.
+        stripReserve = if (top > 0) (if (hub) top * 2 + dp(10) else top + dp(4)) else 0
         content.setPadding(left + dp(10), dp(8), right + dp(10), bottom)
         chipBox?.setPadding(0, 0, stripReserve, 0)
         titleBar?.setPadding(0, 0, stripReserve, 0)
