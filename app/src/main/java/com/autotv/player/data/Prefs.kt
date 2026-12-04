@@ -57,6 +57,11 @@ object Prefs {
         get() = sp.getBoolean("resume_car", false)
         set(v) { sp.edit().putBoolean("resume_car", v).apply() }
 
+    /** Faixa etária da aba Kids (código do YouTube Kids: PRESCHOOL, YOUNGER ou TWEEN). */
+    var kidsAge: String
+        get() = sp.getString("kids_age", null) ?: YouTubeKids.DEFAULT_AGE
+        set(v) { sp.edit().putString("kids_age", v).apply() }
+
     /** Sincronizar o histórico com a conta do YouTube (só tem efeito com a conta Google conectada). */
     var syncHistory: Boolean
         get() = sp.getBoolean("sync_history", true)

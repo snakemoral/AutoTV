@@ -28,7 +28,7 @@ import kotlinx.coroutines.withContext
 import java.util.UUID
 
 enum class HomeSection(val label: String) {
-    TRENDING("Em alta"), SHORTS("Shorts"), LIVE("Ao vivo"), HISTORY("Histórico")
+    TRENDING("Em alta"), SHORTS("Shorts"), KIDS("Kids"), LIVE("Ao vivo"), HISTORY("Histórico")
 }
 
 class MainViewModel : ViewModel() {
@@ -206,6 +206,15 @@ class MainViewModel : ViewModel() {
         }
     }
 
+    /** Faixa etária escolhida na seção Kids (lembrada entre aberturas do app). */
+    val kidsAge = MutableStateFlow(com.autotv.player.data.Prefs.kidsAge)
+
+    fun selectKidsAge(age: String) {
+        kidsAge.value = age
+        com.autotv.player.data.Prefs.kidsAge = age
+        selectHome(HomeSection.KIDS, force = true)
+    }
+
     /** Categoria escolhida em "Em alta" (nulo = tudo). */
     val trendingCategory = MutableStateFlow<String?>(null)
 
@@ -232,6 +241,10 @@ class MainViewModel : ViewModel() {
         // (música, jogos, filmes, ao vivo), a mesma lista que o carro mostra em "YouTube".
         return if (section == HomeSection.LIVE) task({ YouTube.kiosk("live") }) { feed.value = section to it }
         else if (section == HomeSection.SHORTS) task({ YouTube.shorts() }) { feed.value = section to it }
+        else if (section == HomeSection.KIDS) {
+            val age = kidsAge.value
+            task({ com.autotv.player.data.YouTubeKids.home(age, refresh) }) { feed.value = section to it }
+        }
         else {
             val cat = YouTube.CATEGORIES.firstOrNull { it.id == trendingCategory.value }
             task({

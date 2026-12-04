@@ -1,4 +1,4 @@
-# AutoTV (v1.1.1)
+# AutoTV (v1.2.0)
 
 Player de YouTube, TV por lista (IPTV/M3U), vídeos do celular e navegador de internet para Android,
 com tela própria no Android Auto.
@@ -42,6 +42,11 @@ Em Seguindo > "Entrar com Google" o app mostra um código para digitar em google
 método das TVs). A senha e a verificação em duas etapas ficam no navegador; o app guarda só uma chave do
 YouTube, cifrada, que pode ser revogada em myaccount.google.com/permissions. Sem login, dá para importar
 o `subscriptions.csv` (ou o .zip) do Google Takeout.
+
+**Kids**
+Vídeos do YouTube Kids filtrados por faixa etária (até 4 anos, 5 a 8 anos, 9 a 12 anos), do mesmo catálogo
+do app YouTube Kids. No celular fica em Início > Kids; no carro, na aba Kids. A idade escolhida vale para
+os dois. Ao terminar um vídeo, o próximo é da mesma lista.
 
 **Busca por voz no carro**
 Com o carro andando o Android Auto trava o teclado. Toque no microfone (ao lado da lupa, no alto da tela

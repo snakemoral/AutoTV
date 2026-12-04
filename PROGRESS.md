@@ -1,5 +1,5 @@
 # Estado do projeto (para retomar após limite de uso)
-Última atualização: 2026-12-03 (v1.1.1).
+Última atualização: 2026-12-03 (v1.2.0).
 
 - Repositório: github.com/snakemoral/AutoTV, branch main. Cada push compila sozinho (GitHub Actions) e
   publica o APK numa Release por versão (AutoTV-X.Y.Z.apk), marcada como a mais recente. Trabalhar no clone em /home/claude/autotv-repo.
@@ -145,6 +145,11 @@
   car/Motion.kt lê a velocidade pelo GPS do celular enquanto o HubScreen está aberto; HubScreen.openSearch abre
   VoiceSearchScreen se Motion.moving (>= 2,5 m/s nos últimos 15 s). Permissão de localização pedida uma vez
   por conexão, no primeiro toque na lupa.
+- v1.2.0: aba Kids (data/YouTubeKids.kt): consulta o catálogo do YouTube Kids (www.youtubekids.com/youtubei/v1/
+  browse, cliente WEB_KIDS 76, kidsAppInfo.contentSettings.corpusPreference = KIDS_CORPUS_PREFERENCE_<idade>),
+  FEkids_home + até 6 seções FEkids*; vídeos achados por objetos com videoId+title. Idade em Prefs.kidsAge
+  (PRESCHOOL/YOUNGER/TWEEN). Celular: seção Kids em Início com fichas de idade; carro: aba "kids" com filtros
+  "age:*". NÃO conferido contra o YouTube daqui (rede bloqueada): se não vier nada, conferir versão do cliente.
 - Publicação (pedido do usuário em 2026-11-13, vale sempre): toda versão nova deve ser publicada no main
   sem perguntar, e as antigas continuam disponíveis. O workflow cria uma Release numerada por versão
   (tag vX.Y.Z, arquivo AutoTV-X.Y.Z.apk, nunca apagada) e a marca como a mais recente do GitHub. Por isso, subir o

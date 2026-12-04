@@ -288,6 +288,13 @@ fun HomeTab(vm: MainViewModel) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = { vm.selectHome(section, refresh = true) }) { Icon(Icons.Default.Refresh, "Atualizar") }
+                    if (section == HomeSection.KIDS) {
+                        // Faixa etária do YouTube Kids: os vídeos já vêm filtrados para a idade escolhida.
+                        val age by vm.kidsAge.collectAsState()
+                        com.autotv.player.data.YouTubeKids.AGES.forEach { (id, label) ->
+                            FilterChip(selected = age == id, onClick = { vm.selectKidsAge(id) }, label = { Text(label) })
+                        }
+                    }
                     if (section == HomeSection.TRENDING) {
                         FilterChip(selected = category == null, onClick = { vm.selectTrendingCategory(null) }, label = { Text("Tudo") })
                         YouTube.CATEGORIES.filter { it.id != "live" }.forEach { c ->

@@ -11,8 +11,8 @@ android {
         applicationId = "com.autotv.player"
         minSdk = 26
         targetSdk = 34
-        versionCode = 33
-        versionName = "1.1.1"
+        versionCode = 34
+        versionName = "1.2.0"
     }
 
     // Chave de debug fixa no repositório: assim cada build novo instala POR CIMA do anterior

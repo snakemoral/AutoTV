@@ -120,6 +120,7 @@ class HubScreen(ctx: CarContext) : Screen(ctx) {
         if (PlayerHub.nowPlaying.value != null) tabs += Chip("now", "▶ Tocando")
         tabs += Chip("trending", "Em alta", section == "trending")
         tabs += Chip("shorts", "Shorts", section == "shorts")
+        tabs += Chip("kids", "Kids", section == "kids")
         tabs += Chip("following", "Seguindo", section == "following")
         tabs += Chip("live", "Ao vivo", section == "live")
         tabs += Chip("history", "Histórico", section == "history")
@@ -137,6 +138,10 @@ class HubScreen(ctx: CarContext) : Screen(ctx) {
             "trending" -> {
                 filters += Chip("all", "Tudo", filter() == "all")
                 YouTube.CATEGORIES.filter { it.id != "live" }.forEach { filters += Chip(it.id, it.title, filter() == it.id) }
+            }
+            // Kids: a faixa etária é o filtro (a mesma escolhida no celular).
+            "kids" -> com.autotv.player.data.YouTubeKids.AGES.forEach { (id, label) ->
+                filters += Chip("age:$id", label, com.autotv.player.data.Prefs.kidsAge == id)
             }
             "radio" -> Radio.GENRES.forEach { (tag, label) ->
                 // "all" é o filtro padrão das abas; aqui equivale às mais ouvidas.
@@ -219,6 +224,11 @@ class HubScreen(ctx: CarContext) : Screen(ctx) {
 
     private fun pickFilter(id: String) {
         when {
+            id.startsWith("age:") -> {
+                com.autotv.player.data.Prefs.kidsAge = id.removePrefix("age:")
+                savedScroll = 0
+                load(force = false)
+            }
             section == "tv" -> {
                 when {
                     id == "groups" -> tvGroup = null
@@ -261,6 +271,10 @@ class HubScreen(ctx: CarContext) : Screen(ctx) {
                     "following" -> withContext(Dispatchers.IO) { Account.followingItems(force) }
                     "live" -> withContext(Dispatchers.IO) { YouTube.kiosk("live") }
                     "shorts" -> withContext(Dispatchers.IO) { YouTube.shorts() }
+                    "kids" -> {
+                        val age = com.autotv.player.data.Prefs.kidsAge
+                        withContext(Dispatchers.IO) { com.autotv.player.data.YouTubeKids.home(age, force) }
+                    }
                     "radio" -> withContext(Dispatchers.IO) { Radio.stations(if (f == "all") "" else f, force) }
                     "history" -> {
                         // Com a conta conectada, traz antes o que foi visto no celular e na TV.
